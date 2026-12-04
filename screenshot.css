@@ -1,0 +1,7 @@
+/* Applied only while taking screenshots: marquees/wobbles would otherwise land at random frames. */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  caret-color: transparent !important;
+}

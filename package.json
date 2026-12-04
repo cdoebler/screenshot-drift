@@ -1,0 +1,30 @@
+{
+  "name": "screenshot-drift",
+  "version": "0.1.0",
+  "description": "Visual + health regression check for websites before/after updates: full-page screenshots per target, JS/5xx/server-error detection, deterministic settling of lazy images, sliders and videos.",
+  "keywords": ["visual-regression", "screenshot", "playwright", "wordpress", "e2e", "diff"],
+  "license": "MIT",
+  "bin": {
+    "screenshot-drift": "bin/screenshot-drift.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "specs",
+    "templates",
+    "playwright.config.js",
+    "screenshot.css"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "npm install && PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
+    "test": "PLAYWRIGHT_BROWSERS_PATH=0 node --test \"test/*.test.js\"",
+    "test:unit": "node --test test/*.unit.test.js",
+    "coverage": "PLAYWRIGHT_BROWSERS_PATH=0 node --test --experimental-test-coverage \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}
