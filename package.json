@@ -18,6 +18,11 @@
   "engines": {
     "node": ">=18"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cdoebler/screenshot-drift.git"
+  },
+  "author": "Christian Doebler <mail@christian-doebler.net> (https://www.christian-doebler.net)",
   "scripts": {
     "setup": "npm install && PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
     "test": "PLAYWRIGHT_BROWSERS_PATH=0 node --test \"test/*.test.js\"",
