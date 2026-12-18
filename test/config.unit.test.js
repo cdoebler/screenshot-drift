@@ -74,6 +74,29 @@ test('sitemap: string or object, pages optional, fetched paths merged after expl
   assert.equal(resolveConfig(raw()).sitemap, null);
 });
 
+test('default errorPattern matches real error output', () => {
+  for (const html of [
+    '<br />\n<b>Fatal error</b>:  Uncaught Error: x in <b>/a.php</b> on line <b>3</b><br />',
+    '<b>Parse error</b>:  syntax error',
+    '<b>Warning</b>:  Undefined variable $x',
+    '<b>Notice</b>:  Undefined index',
+    '<b>Deprecated</b>:  Function x() is deprecated',
+    '<body>\nFatal error: Uncaught Error: x in /a.php:3',
+    '<p>There has been a critical error on this website.</p>',
+    '<p>Es gab einen kritischen Fehler auf deiner Website.</p>',
+  ]) assert.match(html, DEFAULT_ERROR_PATTERN);
+});
+
+test('default errorPattern ignores prose about errors', () => {
+  for (const html of [
+    '<p>A plugin throws a fatal error in the footer.</p>',
+    '<p>während ein Plugin einen Fatal Error wirft.</p>',
+    '<p>Ein kritischer Fehler fällt nicht immer auf.</p>',
+    '<p>Warning: this step deletes data.</p>',
+    '<pre><code>&lt;b&gt;Fatal error&lt;/b&gt;: example</code></pre>',
+  ]) assert.doesNotMatch(html, DEFAULT_ERROR_PATTERN);
+});
+
 test('errorPattern null disables', () => {
   assert.equal(resolveConfig(raw({ errorPattern: null })).errorPattern, null);
 });

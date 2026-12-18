@@ -1,8 +1,15 @@
 {
   "name": "screenshot-drift",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Visual + health regression check for websites before/after updates: full-page screenshots per target, JS/5xx/server-error detection, deterministic settling of lazy images, sliders and videos.",
-  "keywords": ["visual-regression", "screenshot", "playwright", "wordpress", "e2e", "diff"],
+  "keywords": [
+    "visual-regression",
+    "screenshot",
+    "playwright",
+    "wordpress",
+    "e2e",
+    "diff"
+  ],
   "license": "MIT",
   "bin": {
     "screenshot-drift": "bin/screenshot-drift.js"
